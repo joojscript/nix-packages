@@ -24,15 +24,18 @@ nix --extra-experimental-features 'nix-command flakes' build .#packages.x86_64-l
 
 Repository packages
 
-The following packages are currently provided in `./packages`.
+The following packages are currently provided in `./packages`:
 
-- cre-cli — Chainlink CRE CLI
-  - path: `./packages/cre-cli`
-  - note: small CLI packaged from upstream releases (no package README present)
+| Package | Description | Platforms |
+| --- | --- | --- |
+| `cre-cli` | Chainlink CRE CLI | x86_64-linux, aarch64-linux |
+| `obs-face-tracker` | Face tracking plugin for OBS Studio | Linux |
+| `portmaster` | Safing application firewall and network monitor | x86_64-linux |
+| `ankama-launcher` | Ankama game launcher | x86_64-linux |
+| `balena-etcher` | Flash OS images to SD cards and USB drives | x86_64-linux |
+| `parsec` | Remote desktop streaming client | x86_64-linux |
 
-- portmaster — Safing Portmaster (GUI application)
-  - path: `./packages/portmaster`
-  - package README: `./packages/portmaster/README.md`
+The generated catalog is available at the repository's GitHub Pages site. Proprietary packages may require `NIXPKGS_ALLOW_UNFREE=1` when evaluating or building.
 
 Adding or updating packages
 

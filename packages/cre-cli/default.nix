@@ -7,7 +7,7 @@ let
 in
 pkgs.stdenv.mkDerivation rec {
   pname = "cre-cli";
-  version = "v1.0.8"; # update as needed
+  version = "v1.43.0";
 
   # Choose the appropriate release asset for the system
   asset = if stdenv.isx86_64 then "cre_linux_amd64.tar.gz" else "cre_linux_arm64.tar.gz";
@@ -15,8 +15,7 @@ pkgs.stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = srcUrl;
-    # For x86_64 we observed this hash when fetching v1.0.8; keep the arm64 value as-is.
-    sha256 = if stdenv.isx86_64 then "sha256-HN95/rBSmUA/ljo+7yjKzNgZckgXUO1rW9gq/p7fkhc=" else "0jj9wx26m6jvf1c1zg9fz95fvxyrr9bm2rca6xd20xlkrks52mmk";
+    sha256 = if stdenv.isx86_64 then "0ywzklbgahdl9728y0lf7w535hv0v0s2ichhlrv9gy6vicd2annr" else "09xjhqb5jrb6p99c9qpqnl4n7p8bds38c346gkixy1kp0l9i7f1x";
   };
 
   nativeBuildInputs = [ pkgs.unzip pkgs.autoPatchelfHook pkgs.makeWrapper pkgs.patchelf ];

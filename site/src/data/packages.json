@@ -1,0 +1,90 @@
+{
+  "ankama-launcher": {
+    "description": "Ankama game launcher",
+    "homepage": "https://www.ankama.com/en/launcher",
+    "license": "Unfree",
+    "mainProgram": "ankama-launcher",
+    "name": "ankama-launcher",
+    "platforms": [
+      "x86_64-linux"
+    ],
+    "version": "latest"
+  },
+  "balena-etcher": {
+    "description": "Flash OS images to SD cards & USB drives, safely and easily",
+    "homepage": "https://etcher.balena.io/",
+    "license": "Apache-2.0",
+    "mainProgram": "balena-etcher",
+    "name": "balena-etcher",
+    "platforms": [
+      "x86_64-linux"
+    ],
+    "version": "2.1.12"
+  },
+  "cre-cli": {
+    "description": "Chainlink CRE CLI (cre)",
+    "homepage": "https://github.com/smartcontractkit/cre-cli",
+    "license": "MIT",
+    "mainProgram": "",
+    "name": "cre-cli",
+    "platforms": [
+      "x86_64-linux",
+      "aarch64-linux"
+    ],
+    "version": "v1.43.0"
+  },
+  "obs-face-tracker": {
+    "description": "Face tracking plugin for OBS Studio",
+    "homepage": "https://github.com/norihiro/obs-face-tracker",
+    "license": "GPL-2.0-or-later",
+    "mainProgram": "",
+    "name": "obs-face-tracker",
+    "platforms": [
+      "aarch64-linux",
+      "armv5tel-linux",
+      "armv6l-linux",
+      "armv7a-linux",
+      "armv7l-linux",
+      "i686-linux",
+      "loongarch64-linux",
+      "m68k-linux",
+      "microblaze-linux",
+      "microblazeel-linux",
+      "mips-linux",
+      "mips64-linux",
+      "mips64el-linux",
+      "mipsel-linux",
+      "powerpc-linux",
+      "powerpc64-linux",
+      "powerpc64le-linux",
+      "riscv32-linux",
+      "riscv64-linux",
+      "s390-linux",
+      "s390x-linux",
+      "x86_64-linux"
+    ],
+    "version": "0.9.1"
+  },
+  "parsec": {
+    "description": "Remote desktop streaming service client",
+    "homepage": "https://parsec.app/",
+    "license": "Unfree",
+    "mainProgram": "parsecd",
+    "name": "parsec",
+    "platforms": [
+      "x86_64-linux"
+    ],
+    "version": "150-97c"
+  },
+  "portmaster": {
+    "description": "Safing Portmaster - Application Firewall and Network Monitor",
+    "homepage": "https://safing.io/",
+    "license": "GPL-3.0-or-later",
+    "mainProgram": "",
+    "name": "portmaster",
+    "platforms": [
+      "x86_64-linux"
+    ],
+    "version": "2.2.9"
+  }
+}

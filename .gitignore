@@ -1,0 +1,10 @@
+result
+result-*
+.DS_Store
+node_modules/
+site/dist/
+site/.astro/
+.env
+.env.*
+!.env.example
+*.swp

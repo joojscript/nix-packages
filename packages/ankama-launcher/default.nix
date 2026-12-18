@@ -1,20 +1,28 @@
-{ pkgs }:
+{ appimageTools, fetchurl, lib }:
 
-let
-  lib = pkgs.lib;
-  stdenv = pkgs.stdenv;
-  fetchurl = pkgs.fetchurl;
-in
-{
-  linuxSrc = "https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
-  macSrc = "https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x64.dmg";
-
-  meta = with lib; {
-    description = "Ankama Launcher";
+appimageTools.wrapType2 rec {
+  pname = "ankama-launcher";
+  version = "latest";
+  src = fetchurl {
+    url = "https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
+    hash = "sha256-FBse1Ux9oRgIz3uGJxWRQ309QIXOYiO0/Eo3Byi9wos=";
+  };
+  extraInstallCommands = ''
+    mkdir -p $out/share/applications
+    cat > $out/share/applications/ankama-launcher.desktop <<EOF
+[Desktop Entry]
+Name=Ankama Launcher
+Exec=ankama-launcher
+Type=Application
+Categories=Game;
+EOF
+  '';
+  meta = {
+    description = "Ankama game launcher";
     homepage = "https://www.ankama.com/en/launcher";
-    # Assumed license; please verify and adjust if necessary.
-    license = licenses.mit;
-    platforms = [ "x86_64-linux" "aarch64-linux" ];
+    license = lib.licenses.unfree;
+    platforms = [ "x86_64-linux" ];
+    mainProgram = "ankama-launcher";
     maintainers = [ "joojscript" ];
   };
 }

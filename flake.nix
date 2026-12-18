@@ -23,6 +23,13 @@
         # Export packages for direct use (uses our own nixpkgs)
         packages = import ./packages (inputs // { pkgs = pkgs; });
 
+        checks = import ./tests/check-packages.nix {
+          inherit pkgs;
+          packages = import ./packages { inherit pkgs; };
+        };
+
+        formatter = pkgs.nixpkgs-fmt;
+
         # Development shell
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [

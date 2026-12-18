@@ -15,8 +15,8 @@ stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "norihiro";
     repo = "obs-face-tracker";
-    rev = "v${version}";
-    sha256 = "sha256-046sz4qklw8c7wip6cdmgb7g3q4sv82d0mdhm1q6bzyyl5l403dn=";
+    rev = version;
+    sha256 = "0kwanhcai6c3hp9wi8aaai334d1ndmhiv30hbfmsjgy36v77qy3r";
   };
 
   nativeBuildInputs = [

@@ -1,0 +1,3 @@
+{
+  parsec = import ./parsec.nix;
+}

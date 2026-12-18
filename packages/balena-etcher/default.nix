@@ -1,127 +1,48 @@
-# https://github.com/balena-io/etcher/releases/download/v1.7.9/balenaEtcher-1.7.9-x64.AppImage
-
-{ appimageTools
+{ stdenvNoCC
 , fetchurl
 , lib
-, stdenv
-, dbus
-, dbus-glib
-, gdk-pixbuf
-, glib
-, gtk2
-, gtk3
+, unzip
+, makeWrapper
 , libappindicator
+, gtk3
+, glib
+, nss
+, nspr
 , alsa-lib
+, mesa
 , libdrm
-, libxcb
-, libxcursor
 , libxkbcommon
-, libxrandr
-, libxshmfence
+, libxcb
 , libX11
 , libXext
 , libXi
+, libXrandr
+, libXcursor
 , libXinerama
-, mesa
-, nss
-, nspr
-, atk
-, gcc
-, makeWrapper
 }:
 
-let
+stdenvNoCC.mkDerivation rec {
   pname = "balena-etcher";
-  version = "1.7.9";
+  version = "2.1.12";
+
   src = fetchurl {
-    url = "https://github.com/balena-io/etcher/releases/download/v${version}/balenaEtcher-${version}-x64.AppImage";
-    sha256 = "0kq2arf1q7nqr2m6cqhvky6cfbhlzdr7fxiwlgiprsppki89rdxx";
+    url = "https://github.com/balena-io/etcher/releases/download/v${version}/Etcher-linux-x64-${version}.zip";
+    hash = "sha256-YGLG5Q53FtYCUG+gVoVX4sZtl/g5oPDIC3sdxIka19s=";
   };
 
-  # Extract AppImage using appimageTools
-  appimage = appimageTools.extract { 
-    inherit pname version src;
-  };
-
-  # List all required runtime libraries
+  nativeBuildInputs = [ unzip makeWrapper ];
   runtimeLibs = lib.makeLibraryPath [
-    dbus
-    dbus-glib
-    gdk-pixbuf
-    glib
-    gtk2
-    gtk3
-    libappindicator
-    alsa-lib
-    libdrm
-    libxcb
-    libxcursor
-    libxkbcommon
-    libxrandr
-    libxshmfence
-    libX11
-    libXext
-    libXi
-    libXinerama
-    mesa
-    nss
-    nspr
-    atk
-    gcc.cc.lib
+    libappindicator gtk3 glib nss nspr alsa-lib mesa libdrm libxkbcommon
+    libxcb libX11 libXext libXi libXrandr libXcursor libXinerama
   ];
-in
-stdenv.mkDerivation {
-  inherit pname version src;
-
-  nativeBuildInputs = [
-    makeWrapper
-  ];
-
-  buildInputs = [
-    dbus
-    dbus-glib
-    gdk-pixbuf
-    glib
-    gtk2
-    gtk3
-    libappindicator
-    alsa-lib
-    libdrm
-    libxcb
-    libxcursor
-    libxkbcommon
-    libxrandr
-    libxshmfence
-    libX11
-    libXext
-    libXi
-    libXinerama
-    mesa
-    nss
-    nspr
-    atk
-    gcc.cc.lib
-  ];
-
-  unpackPhase = "true";
 
   installPhase = ''
-    mkdir -p $out/bin $out/share/{applications,pixmaps,balena-etcher}
-
-    # Copy the extracted AppImage content
-    cp -r ${appimage}/* $out/share/balena-etcher/
-
-    # Find and wrap the main executable
-    BINARY=$out/share/balena-etcher/balena-etcher-electron.bin
-    
-    if [ -f "$BINARY" ]; then
-      # Create wrapper script that sets up library paths
-      makeWrapper "$BINARY" $out/bin/balena-etcher \
-        --set LD_LIBRARY_PATH "${runtimeLibs}:$out/share/balena-etcher/lib:$out/share/balena-etcher/usr/lib"
-    fi
-
-    # Create desktop entry
-    cat > $out/share/applications/balena-etcher.desktop << EOF
+    runHook preInstall
+    mkdir -p $out/bin $out/share/applications $out/share/pixmaps
+    cp -r Etcher-linux-x64 $out/share/balena-etcher
+    makeWrapper $out/share/balena-etcher/balenaEtcher $out/bin/balena-etcher \
+      --set LD_LIBRARY_PATH "${runtimeLibs}:$out/share/balena-etcher"
+    cat > $out/share/applications/balena-etcher.desktop <<EOF
 [Desktop Entry]
 Type=Application
 Name=Balena Etcher
@@ -130,18 +51,18 @@ Icon=balena-etcher
 Comment=Flash OS images to SD cards & USB drives
 Categories=Utility;
 EOF
-
-    # Try to copy icon
-    if [ -f $out/share/balena-etcher/balena-etcher.png ]; then
-      cp $out/share/balena-etcher/balena-etcher.png $out/share/pixmaps/
+    if [ -f $out/share/balena-etcher/balenaEtcher.png ]; then
+      cp $out/share/balena-etcher/balenaEtcher.png $out/share/pixmaps/balena-etcher.png
     fi
+    runHook postInstall
   '';
 
-  meta = with lib; {
+  meta = {
     description = "Flash OS images to SD cards & USB drives, safely and easily";
-    homepage = "https://www.balena.io/etcher/";
-    license = licenses.asl20;
+    homepage = "https://etcher.balena.io/";
+    license = lib.licenses.asl20;
     platforms = [ "x86_64-linux" ];
-    maintainers = [ ];
+    mainProgram = "balena-etcher";
+    maintainers = [ "joojscript" ];
   };
 }

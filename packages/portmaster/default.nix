@@ -6,11 +6,11 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "portmaster";
-  version = "2.0.25";
+  version = "2.2.9";
 
   src = pkgs.fetchurl {
-    url = "https://updates.safing.io/latest/linux_amd64/packages/Portmaster_2.0.25_amd64.deb";
-    sha256 = "0p6sgwjkjbd0wy0xgkbak6bgvqdb49hbg87a1apn361jvl006gh4";
+    url = "https://updates.safing.io/latest/linux_amd64/packages/Portmaster_2.2.9_amd64.deb";
+    sha256 = "1f8sh7pfq15g3x738x71c1x8vps4xmqdsfc81kxrw592g57rj26r";
   };
 
   nativeBuildInputs = [ pkgs.dpkg pkgs.autoPatchelfHook pkgs.makeWrapper ];
@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
       pkgs.mesa
       pkgs.libxkbcommon
       pkgs.libappindicator-gtk3
-      pkgs.webkitgtk_6
+      pkgs.webkitgtk_6_0
       pkgs.libsoup_3
     ]
     ++ (with pkgs.xorg; [ libX11 libXcomposite libXdamage libXext libXfixes libXrandr libxcb ]);
