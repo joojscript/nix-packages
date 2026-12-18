@@ -1,0 +1,17 @@
+---
+const { text = '', class: className = '' } = Astro.props;
+---
+<div class={`evervault-card ${className}`} data-evervault-card>
+  <div class="evervault-pattern" aria-hidden="true"></div>
+  <span class="evervault-text">{text}</span>
+</div>
+<style>
+  .evervault-card { position:relative; display:grid; place-items:center; width:100%; aspect-ratio:1; overflow:hidden; border-radius:22px; background:transparent; }
+  .evervault-pattern { position:absolute; inset:0; opacity:0; background:linear-gradient(110deg,#22c55e,#4338ca); mask-image:radial-gradient(250px at var(--mouse-x,50%) var(--mouse-y,50%),white,transparent); transition:opacity .5s; }
+  .evervault-card:hover .evervault-pattern { opacity:.85; }
+  .evervault-text { position:relative; z-index:1; display:grid; place-items:center; width:9rem; height:9rem; border-radius:999px; color:#fff; background:rgba(0,0,0,.72); box-shadow:0 0 24px rgba(99,102,241,.35); font-size:1.7rem; font-weight:700; }
+  @media (prefers-reduced-motion:reduce) { .evervault-pattern { transition:none; } }
+</style>
+<script>
+  document.querySelectorAll('[data-evervault-card]').forEach((card) => card.addEventListener('pointermove', (event) => { const rect = card.getBoundingClientRect(); card.style.setProperty('--mouse-x', `${event.clientX - rect.left}px`); card.style.setProperty('--mouse-y', `${event.clientY - rect.top}px`); }));
+</script>
