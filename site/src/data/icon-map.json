@@ -1,9 +1,8 @@
 {
-  "ankama-launcher": "/nix-packages/icons/ankama-launcher.png",
-  "balena-etcher": "/nix-packages/icons/balena-etcher.png",
-  "cre-cli": "/nix-packages/icons/cre-cli.png",
-  "obs-face-tracker": "/nix-packages/icons/obs-face-tracker.png",
-  "openbot": "/nix-packages/icons/openbot.png",
-  "parsec": "/nix-packages/icons/parsec.png",
-  "portmaster": "/nix-packages/icons/portmaster.png"
+  "ankama-launcher": "/icons/ankama-launcher.png",
+  "balena-etcher": "/icons/balena-etcher.png",
+  "cre-cli": "/icons/cre-cli.png",
+  "openbot": "/icons/openbot.png",
+  "parsec": "/icons/parsec.png",
+  "portmaster": "/icons/portmaster.png"
 }

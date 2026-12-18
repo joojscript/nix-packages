@@ -2,7 +2,7 @@
 
 appimageTools.wrapType2 rec {
   pname = "ankama-launcher";
-  version = "latest";
+  version = "3.15.21";
   src = fetchurl {
     url = "https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
     hash = "sha256-FBse1Ux9oRgIz3uGJxWRQ309QIXOYiO0/Eo3Byi9wos=";

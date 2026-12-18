@@ -18,12 +18,14 @@ appimageTools.wrapType2 rec {
   };
 
   extraInstallCommands = ''
-        mkdir -p $out/share/applications
+        mkdir -p $out/share/applications $out/share/icons/hicolor/256x256/apps
+        cp ${./icon.png} $out/share/icons/hicolor/256x256/apps/openbot.png
         cat > $out/share/applications/openbot.desktop <<EOF
     [Desktop Entry]
     Name=OpenBot
     Comment=OpenBot desktop application
     Exec=openbot
+    Icon=openbot
     Type=Application
     Categories=Utility;
     EOF

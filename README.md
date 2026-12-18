@@ -29,7 +29,6 @@ The following packages are currently provided in `./packages`:
 | Package | Description | Platforms |
 | --- | --- | --- |
 | `cre-cli` | Chainlink CRE CLI | x86_64-linux, aarch64-linux |
-| `obs-face-tracker` | Face tracking plugin for OBS Studio | Linux |
 | `portmaster` | Safing application firewall and network monitor | x86_64-linux |
 | `ankama-launcher` | Ankama game launcher | x86_64-linux |
 | `balena-etcher` | Flash OS images to SD cards and USB drives | x86_64-linux |

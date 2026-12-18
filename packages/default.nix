@@ -8,8 +8,6 @@
 {
   cre-cli = pkgs.callPackage ./cre-cli { };
 
-  obs-face-tracker = pkgs.callPackage ./obs-face-tracker { };
-
   portmaster = pkgs.callPackage ./portmaster { };
 
   ankama-launcher = pkgs.callPackage ./ankama-launcher { };
