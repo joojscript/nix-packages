@@ -24,7 +24,7 @@ jobs:
       - name: Check generated catalog
         run: git diff --exit-code -- site/src/data/packages.json
       - name: Check formatting
-        run: nix fmt -- --check
+        run: nix run nixpkgs#nixpkgs-fmt -- --check .
 
   site:
     runs-on: ubuntu-latest

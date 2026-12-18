@@ -7,37 +7,38 @@
   };
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      flake-utils,
+    { self
+    , nixpkgs
+    , flake-utils
+    ,
     }@inputs:
-    flake-utils.lib.eachDefaultSystem (
-      system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        # Apply our overlay to get our packages
-        pkgsWithOverlay = pkgs.extend self.overlays.default;
-      in
-      {
-        # Export packages for direct use (uses our own nixpkgs)
-        packages = import ./packages (inputs // { pkgs = pkgs; });
+    flake-utils.lib.eachDefaultSystem
+      (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          # Apply our overlay to get our packages
+          pkgsWithOverlay = pkgs.extend self.overlays.default;
+        in
+        {
+          # Export packages for direct use (uses our own nixpkgs)
+          packages = import ./packages (inputs // { pkgs = pkgs; });
 
-        checks = import ./tests/check-packages.nix {
-          inherit pkgs;
-          packages = import ./packages { inherit pkgs; };
-        };
+          checks = import ./tests/check-packages.nix {
+            inherit pkgs;
+            packages = import ./packages { inherit pkgs; };
+          };
 
-        formatter = pkgs.nixpkgs-fmt;
+          formatter = pkgs.nixpkgs-fmt;
 
-        # Development shell
-        devShells.default = pkgs.mkShell {
-          buildInputs = with pkgs; [
-            nixpkgs-fmt
-          ];
-        };
-      }
-    )
+          # Development shell
+          devShells.default = pkgs.mkShell {
+            buildInputs = with pkgs; [
+              nixpkgs-fmt
+            ];
+          };
+        }
+      )
     // {
       # NixOS modules
       nixosModules = import ./modules;

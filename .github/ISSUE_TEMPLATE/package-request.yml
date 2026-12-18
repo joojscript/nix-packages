@@ -1,0 +1,51 @@
+name: Package request
+description: Suggest a package for this Nix collection
+title: "Package request: "
+labels:
+  - package-request
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Please provide enough context for a maintainer to evaluate and package it.
+  - type: input
+    id: package
+    attributes:
+      label: Package name
+      description: Lowercase Nix attribute name, using letters, numbers, and hyphens.
+      placeholder: cool-tool
+    validations:
+      required: true
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream URL
+      placeholder: https://github.com/example/project
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why should it be packaged?
+      description: Explain what the software does and why it would be useful here.
+    validations:
+      required: true
+  - type: textarea
+    id: release
+    attributes:
+      label: Release or download details
+      description: Include the latest version, Linux asset, supported architectures, or release page.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Licensing, dependencies, caveats, or other useful context.
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: I checked that the project has a license suitable for redistribution.
+          required: true

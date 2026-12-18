@@ -16,7 +16,8 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [ pkgs.dpkg pkgs.autoPatchelfHook pkgs.makeWrapper ];
 
   buildInputs =
-    [ pkgs.glibc
+    [
+      pkgs.glibc
       pkgs.gcc.cc.lib
       pkgs.systemd
       pkgs.libnotify
