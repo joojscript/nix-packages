@@ -39,7 +39,7 @@ for name, item in manifest.items():
     target = out_dir / f"{name}.png"
     try:
         download(item["iconUrl"], target)
-        icon_map[name] = f"/nix-packages/icons/{name}.png"
+        icon_map[name] = f"/icons/{name}.png"
         print(f"Downloaded icon for {name}")
     except Exception as error:
         print(f"Using fallback icon for {name}: {error}")
@@ -47,6 +47,6 @@ for name, item in manifest.items():
         write_fallback(name, fallback)
         if target.exists():
             target.unlink()
-        icon_map[name] = f"/nix-packages/icons/{name}.svg"
+        icon_map[name] = f"/icons/{name}.svg"
 
 (ROOT / "site/src/data/icon-map.json").write_text(json.dumps(icon_map, indent=2, sort_keys=True) + "\n")

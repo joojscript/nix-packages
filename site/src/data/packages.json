@@ -9,7 +9,7 @@
       "x86_64-linux"
     ],
     "version": "latest",
-    "icon": "/nix-packages/icons/ankama-launcher.png"
+    "icon": "/icons/ankama-launcher.png"
   },
   "balena-etcher": {
     "description": "Flash OS images to SD cards & USB drives, safely and easily",
@@ -21,7 +21,7 @@
       "x86_64-linux"
     ],
     "version": "2.1.12",
-    "icon": "/nix-packages/icons/balena-etcher.png"
+    "icon": "/icons/balena-etcher.png"
   },
   "cre-cli": {
     "description": "Chainlink CRE CLI (cre)",
@@ -34,7 +34,7 @@
       "aarch64-linux"
     ],
     "version": "v1.43.0",
-    "icon": "/nix-packages/icons/cre-cli.png"
+    "icon": "/icons/cre-cli.png"
   },
   "obs-face-tracker": {
     "description": "Face tracking plugin for OBS Studio",
@@ -67,7 +67,7 @@
       "x86_64-linux"
     ],
     "version": "0.9.1",
-    "icon": "/nix-packages/icons/obs-face-tracker.png"
+    "icon": "/icons/obs-face-tracker.png"
   },
   "openbot": {
     "description": "OpenBot desktop application",
@@ -80,7 +80,7 @@
       "aarch64-linux"
     ],
     "version": "0.92.0",
-    "icon": "/nix-packages/icons/openbot.png"
+    "icon": "/icons/openbot.png"
   },
   "parsec": {
     "description": "Remote desktop streaming service client",
@@ -92,7 +92,7 @@
       "x86_64-linux"
     ],
     "version": "150-97c",
-    "icon": "/nix-packages/icons/parsec.png"
+    "icon": "/icons/parsec.png"
   },
   "portmaster": {
     "description": "Safing Portmaster - Application Firewall and Network Monitor",
@@ -104,6 +104,6 @@
       "x86_64-linux"
     ],
     "version": "2.2.9",
-    "icon": "/nix-packages/icons/portmaster.png"
+    "icon": "/icons/portmaster.png"
   }
 }
