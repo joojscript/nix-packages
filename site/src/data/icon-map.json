@@ -1,0 +1,9 @@
+{
+  "ankama-launcher": "/nix-packages/icons/ankama-launcher.png",
+  "balena-etcher": "/nix-packages/icons/balena-etcher.png",
+  "cre-cli": "/nix-packages/icons/cre-cli.png",
+  "obs-face-tracker": "/nix-packages/icons/obs-face-tracker.png",
+  "openbot": "/nix-packages/icons/openbot.png",
+  "parsec": "/nix-packages/icons/parsec.png",
+  "portmaster": "/nix-packages/icons/portmaster.png"
+}

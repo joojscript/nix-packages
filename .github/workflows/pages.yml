@@ -22,7 +22,7 @@ jobs:
       - uses: cachix/install-nix-action@v31
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Generate package catalog
+      - name: Generate package catalog and icons
         run: NIXPKGS_ALLOW_UNFREE=1 scripts/generate-site-data.sh
       - uses: actions/setup-node@v4
         with:

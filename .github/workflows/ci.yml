@@ -19,8 +19,10 @@ jobs:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       - name: Check flake
         run: NIXPKGS_ALLOW_UNFREE=1 nix flake check --impure
-      - name: Generate package catalog
+      - name: Generate package catalog and icons
         run: NIXPKGS_ALLOW_UNFREE=1 scripts/generate-site-data.sh
+      - name: Check generated site assets
+        run: git diff --exit-code -- site/src/data site/public/icons
       - name: Check generated catalog
         run: git diff --exit-code -- site/src/data/packages.json
       - name: Check formatting

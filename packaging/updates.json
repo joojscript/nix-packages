@@ -6,7 +6,8 @@
     "releases": "https://api.github.com/repos/smartcontractkit/cre-cli/releases/latest",
     "versionPattern": "^v?(?<version>[0-9.]+)$",
     "assets": { "x86_64-linux": "cre_linux_amd64.tar.gz", "aarch64-linux": "cre_linux_arm64.tar.gz" },
-    "updateStrategy": "github-release-assets"
+    "updateStrategy": "github-release-assets",
+    "iconUrl": "https://github.com/smartcontractkit.png?size=256"
   },
   "obs-face-tracker": {
     "package": "obs-face-tracker",
@@ -16,7 +17,8 @@
     "versionPattern": "^v?(?<version>[0-9.]+)$",
     "assets": {},
     "repo": "norihiro/obs-face-tracker",
-    "updateStrategy": "github-source"
+    "updateStrategy": "github-source",
+    "iconUrl": "https://github.com/norihiro.png?size=256"
   },
   "portmaster": {
     "package": "portmaster",
@@ -28,7 +30,8 @@
     "assets": {},
     "updateStrategy": "manual-review",
     "latestAsset": "https://updates.safing.io/latest/linux_amd64/packages/Portmaster_2.2.9_amd64.deb",
-    "replaceUrlVersion": "https://updates.safing.io/latest/linux_amd64/packages/Portmaster_${version}_amd64.deb"
+    "replaceUrlVersion": "https://updates.safing.io/latest/linux_amd64/packages/Portmaster_${version}_amd64.deb",
+    "iconUrl": "https://github.com/Safing.png?size=256"
   },
   "ankama-launcher": {
     "package": "ankama-launcher",
@@ -38,7 +41,8 @@
     "versionPattern": "(?<version>latest)",
     "assets": {},
     "updateStrategy": "moving-url",
-    "latestAsset": "https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage"
+    "latestAsset": "https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage",
+    "iconUrl": "https://github.com/ankama.png?size=256"
   },
   "balena-etcher": {
     "package": "balena-etcher",
@@ -47,7 +51,8 @@
     "releases": "https://api.github.com/repos/balena-io/etcher/releases/latest",
     "versionPattern": "^v?(?<version>[0-9.]+)$",
     "assets": { "x86_64-linux": "Etcher-linux-x64-${version}.zip" },
-    "updateStrategy": "github-release-assets"
+    "updateStrategy": "github-release-assets",
+    "iconUrl": "https://github.com/balena-io.png?size=256"
   },
   "parsec": {
     "package": "parsec",
@@ -57,7 +62,8 @@
     "versionPattern": "(?<version>latest)",
     "assets": {},
     "updateStrategy": "moving-url",
-    "latestAsset": "https://builds.parsec.app/package/parsec-linux.deb"
+    "latestAsset": "https://builds.parsec.app/package/parsec-linux.deb",
+    "iconUrl": "https://github.com/parsec-cloud.png?size=256"
   },
   "openbot": {
     "package": "openbot",
@@ -66,6 +72,7 @@
     "releases": "https://api.github.com/repos/openbot-hub/openbot/releases/latest",
     "versionPattern": "^v?(?<version>[0-9.]+)$",
     "assets": { "x86_64-linux": "OpenBot-${version}-x86_64.AppImage", "aarch64-linux": "OpenBot-${version}-arm64.AppImage" },
-    "updateStrategy": "github-release-assets"
+    "updateStrategy": "github-release-assets",
+    "iconUrl": "https://github.com/openbot-hub.png?size=256"
   }
 }
