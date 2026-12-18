@@ -65,6 +65,18 @@
     ],
     "version": "0.9.1"
   },
+  "openbot": {
+    "description": "OpenBot desktop application",
+    "homepage": "https://openbot.run/pt",
+    "license": "MIT",
+    "mainProgram": "openbot",
+    "name": "openbot",
+    "platforms": [
+      "x86_64-linux",
+      "aarch64-linux"
+    ],
+    "version": "0.92.0"
+  },
   "parsec": {
     "description": "Remote desktop streaming service client",
     "homepage": "https://parsec.app/",

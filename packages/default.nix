@@ -17,4 +17,6 @@
   balena-etcher = pkgs.callPackage ./balena-etcher {};
 
   parsec = pkgs.callPackage ./parsec {};
+
+  openbot = pkgs.callPackage ./openbot {};
 }
