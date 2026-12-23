@@ -49,6 +49,19 @@
     "version": "0.92.0",
     "icon": "/icons/openbot.png"
   },
+  "openbot-server": {
+    "description": "OpenBot self-hosted server",
+    "homepage": "https://github.com/openbot-hub/openbot",
+    "license": "MIT",
+    "mainProgram": "openbot-server",
+    "name": "openbot-server",
+    "platforms": [
+      "x86_64-linux",
+      "aarch64-linux"
+    ],
+    "version": "0.92.0",
+    "icon": "/icons/openbot-server.png"
+  },
   "parsec": {
     "description": "Remote desktop streaming service client",
     "homepage": "https://parsec.app/",

@@ -33,6 +33,8 @@ The following packages are currently provided in `./packages`:
 | `ankama-launcher` | Ankama game launcher | x86_64-linux |
 | `balena-etcher` | Flash OS images to SD cards and USB drives | x86_64-linux |
 | `parsec` | Remote desktop streaming client | x86_64-linux |
+| `openbot` | OpenBot desktop application | x86_64-linux, aarch64-linux |
+| `openbot-server` | OpenBot self-hosted server (use with `nixosModules.openbot-server`) | x86_64-linux, aarch64-linux |
 
 The generated catalog is available at the repository's GitHub Pages site. Proprietary packages may require `NIXPKGS_ALLOW_UNFREE=1` when evaluating or building.
 

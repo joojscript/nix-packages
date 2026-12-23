@@ -17,4 +17,6 @@
   parsec = pkgs.callPackage ./parsec { };
 
   openbot = pkgs.callPackage ./openbot { };
+
+  openbot-server = pkgs.callPackage ./openbot-server { };
 }

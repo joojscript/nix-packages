@@ -64,5 +64,15 @@
     "assets": { "x86_64-linux": "OpenBot-${version}-x86_64.AppImage", "aarch64-linux": "OpenBot-${version}-arm64.AppImage" },
     "updateStrategy": "github-release-assets",
     "iconUrl": "https://github.com/openbot-hub.png?size=256"
+  },
+  "openbot-server": {
+    "package": "openbot-server",
+    "sourceFile": "packages/openbot-server/default.nix",
+    "upstream": "https://github.com/openbot-hub/openbot",
+    "releases": "https://api.github.com/repos/openbot-hub/openbot/releases/latest",
+    "versionPattern": "^v?(?<version>[0-9.]+)$",
+    "assets": { "x86_64-linux": "OpenBot-${version}-x86_64.AppImage", "aarch64-linux": "OpenBot-${version}-arm64.AppImage" },
+    "updateStrategy": "github-release-assets",
+    "iconUrl": "https://github.com/openbot-hub.png?size=256"
   }
 }
