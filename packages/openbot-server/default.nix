@@ -45,9 +45,28 @@ let
     inherit version src;
   };
   runtimePath = lib.makeBinPath [
-    bash bubblewrap coreutils curl dbus findutils gawk git gnugrep gnused
-    gnome-keyring hsetroot iproute2 lxterminal openbox procps socat util-linux
-    xauth xorg.xdpyinfo xorg.xsetroot xorg.xorgserver
+    bash
+    bubblewrap
+    coreutils
+    curl
+    dbus
+    findutils
+    gawk
+    git
+    gnugrep
+    gnused
+    gnome-keyring
+    hsetroot
+    iproute2
+    lxterminal
+    openbox
+    procps
+    socat
+    util-linux
+    xauth
+    xorg.xdpyinfo
+    xorg.xsetroot
+    xorg.xorgserver
   ];
 in
 symlinkJoin {
